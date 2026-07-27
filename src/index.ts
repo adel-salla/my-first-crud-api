@@ -1,11 +1,6 @@
-import express, { type Express, type Request, type Response } from "express";
+import { app } from "./server.js";
 
-const app: Express = express();
 const PORT = 3000;
-
-app.get("/", (req: Request, res: Response) => {
-  res.send("Hello world!\n");
-});
 
 app.listen(PORT, () => {
   console.log(`App is listening on port ${PORT}`);
