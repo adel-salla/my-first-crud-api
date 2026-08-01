@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 
 const app: Express = express();
 
-const data = await readFile("./src/openapi.json", "utf8");
+const data = await readFile("./openapi.json", "utf8");
 const swaggerDocument = JSON.parse(data);
 app.use("/api/v1/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
