@@ -54,7 +54,7 @@ export const createTask = (req: Request, res: Response, next: NextFunction) => {
   res.status(201).json(newTask);
 };
 
-export const updateTask = (req: Request, res: Response, next: NextFunction) => {
+export const updateTask = (req: Request, res: Response, next: NextFunction) => {  
   const id = parseInt(req.params.id as string, 10);
   if (!id || Number.isNaN(id)) {
     res.status(404).json({ error: "404 not found" });
@@ -83,13 +83,13 @@ export const updateTask = (req: Request, res: Response, next: NextFunction) => {
 export const deleteTask = (req: Request, res: Response, next: NextFunction) => {
   const id = parseInt(req.params.id as string, 10);
   if (Number.isNaN(id)) {
-    res.status(404).json({ error: "404 not found" });
+    res.status(404).json({ error: "404, not found" });
     return;
   }
 
   const taskIndex = tasks.findIndex((task) => task.id === id);
   if (taskIndex === -1) {
-    res.status(404).json({ error: "404 not found" });
+    res.status(404).json({ error: "404, not found" });
     return;
   }
 

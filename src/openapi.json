@@ -1,0 +1,232 @@
+{
+  "openapi": "3.0.4",
+
+  "info": {
+    "title": "CRUD task API",
+    "description": "A task API to practice CRUD operations and API documentation using swagger",
+    "version": "1.0.0"
+  },
+
+  "servers": [
+    {
+      "url": "http://localhost:3000/api/v1",
+      "description": "Development server"
+    }
+  ],
+
+  "paths": {
+    "/tasks": {
+      "get": {
+        "summary": "Returns a list of available tasks.",
+        "description": "An array of all posted tasks saved in memory",
+        "responses": {
+          "200": {
+            "description": "A JSON array of tasks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Task"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new task.",
+        "description": "Create a new task and save it to the in memory array.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "The name of the task",
+                    "example": "Task 1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Returns a created response and a JSON object with the created task with its id and status.",
+            "content": {
+              "applicaton/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Didn't provide a title to create a task.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "example": 1
+        }
+      ],
+      "get": {
+        "summary": "Return the requested task data.",
+        "description": "Returns a JSON object with the requested task data",
+        "responses": {
+          "200": {
+            "description": "A JSON object with task data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Updates an existing task.",
+        "description": "Updates an existig task's title, or status (done) using its id.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "The name of the task",
+                    "example": "Task 1"
+                  },
+                  "done": {
+                    "type": "boolean",
+                    "description": "The status of the task",
+                    "example": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update an exitsing task and return it as a JSON object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The task to update is not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The property to update is not provided (title/done).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete an existing task.",
+        "description": "Delete an existing task via its id and return nothing",
+        "responses": {
+          "204": {
+            "description": "Return no content."
+          },
+          "404": {
+            "description": "The task is not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "components": {
+    "schemas": {
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "A unique identifier of a task",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "The name of the task",
+            "example": "Task 1"
+          },
+          "done": {
+            "type": "boolean",
+            "description": "The status of the task",
+            "example": false
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "The error message",
+            "example": "404, not found"
+          }
+        }
+      }
+    }
+  }
+}
